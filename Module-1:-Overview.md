@@ -28,19 +28,19 @@ and refining the workflows you identify here. Begin it thoughtfully.
 
 ### Topics Covered
 
-* What is an AI agent? Precise definitions: perception, planning, action, and observation
-* The agent loop: perceive → plan → act → observe — illustrated with real examples
-* Prompts vs. pipelines: why automation requires a different mindset than a single conversation
-* The anatomy of a workflow: triggers, tasks, conditional logic, tools, and outputs
-* Identifying automation candidates: high-repetition, rule-based, and time-consuming tasks
-* Overview of the automation landscape: no-code (n8n, Cowork), low-code (LangChain), and code-first
+1. What is an AI agent? Precise definitions: perception, planning, action, and observation
+2. The agent loop: perceive → plan → act → observe — illustrated with real examples
+3. Prompts vs. pipelines: why automation requires a different mindset than a single conversation
+4. The anatomy of a workflow: triggers, tasks, conditional logic, tools, and outputs
+5. Identifying automation candidates: high-repetition, rule-based, and time-consuming tasks
+6. Overview of the automation landscape: no-code (n8n, Cowork), low-code (LangChain), and code-first
 (custom Python agents)
-* Introduction to key open-source frameworks: LangChain, LangGraph, CrewAI, Ollama — what each does
+7. Introduction to key open-source frameworks: LangChain, LangGraph, CrewAI, Ollama — what each does
 and when to use it
-* What agents can and cannot do: setting realistic expectations and avoiding common over-automation
+8. What agents can and cannot do: setting realistic expectations and avoiding common over-automation
 mistakes
-* Introduction to the Claude Desktop app: Chat, Cowork, and Code tabs explained
-* Key vocabulary: agent, pipeline, trigger, tool call, MCP, RAG, sandbox, orchestration, and 15+ additional
+9. Introduction to the Claude Desktop app: Chat, Cowork, and Code tabs explained
+10. Key vocabulary: agent, pipeline, trigger, tool call, MCP, RAG, sandbox, orchestration, and 15+ additional
 terms
 
 ***
