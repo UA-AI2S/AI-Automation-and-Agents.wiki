@@ -56,6 +56,18 @@ dimensions.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module1_Units_Plan.png" width=700>
 
+## e. Grade Weight Summary (~1 min)
++ Workflow Audit Project : PRIMARY MODULE GRADE — see rubric
++ Discussion Forum Post + Peer Reply : Completion grade (graded for participation, not
+content quality)
++ Lab Submissions (Units 3, 5, 6): Formative only — required for portfolio, not graded
+numerically
++ Concept Quiz : Formative only — two attempts; best score retained
+
+## f. Diagnostic Self-survey (~7 min)
+
+
+
 ## HANDS-ON PROJECT
 
 | **Your Workflow Audit** |
