@@ -52,6 +52,10 @@ dimensions.
 7. Compare automation paradigms across six dimensions.
 8. Reflect on skill confidence with professional context connections.
 
+## d. Module 1 Checklist (~2 min)
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module1_Units_Plan.png" width=700>
+
 ## HANDS-ON PROJECT
 
 | **Your Workflow Audit** |
