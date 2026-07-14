@@ -40,7 +40,7 @@ mistakes
 10. Key vocabulary: agent, pipeline, trigger, tool call, MCP, RAG, sandbox, orchestration, and 15+ additional
 terms
 
-## c. Learning Objectives for Module 1
+## c. Learning Objectives for Module 1 (~1 min)
 
 1. Distinguish an AI agent from chatbots, APIs, scripts, and search engines.
 2. Classify automation paradigms (no-code, low-code, code-first) by trade-off
