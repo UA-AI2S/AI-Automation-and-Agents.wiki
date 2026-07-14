@@ -5,7 +5,7 @@
 
 ***
 
-## Introduction (~3 min)
+## a. Introduction (~3 min)
 
 Every powerful automation begins not with a tool, but with a question: what is actually happening in this workflow,
 and where is the human effort most replaceable? Module 1 is intentionally tool-light. Before you touch Claude
@@ -26,7 +26,7 @@ and refining the workflows you identify here. Begin it thoughtfully.
 
 ***
 
-### Topics Covered (~2 min)
+## b. Topics Covered (~2 min)
 
 1. What is an AI agent? Precise definitions: perception, planning, action, and observation
 2. The agent loop: perceive → plan → act → observe — illustrated with real examples
@@ -45,7 +45,7 @@ terms
 
 ***
 
-## Learning Objectives for Module 1
+## c. Learning Objectives for Module 1
 
 1. Distinguish an AI agent from chatbots, APIs, scripts, and search engines.
 2. Classify automation paradigms (no-code, low-code, code-first) by trade-off
