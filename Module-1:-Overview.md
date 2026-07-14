@@ -3,8 +3,6 @@
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Modern_AI_Stack.png" width=900>
 
-***
-
 ## a. Introduction (~3 min)
 
 Every powerful automation begins not with a tool, but with a question: what is actually happening in this workflow,
@@ -66,7 +64,31 @@ numerically
 
 ## f. Diagnostic Self-survey (~7 min)
 
+Before you write a single prompt, run a single tool, or map a single workflow, you need
+accurate mental representations of three constructs that every subsequent module takes
+for granted: the agent loop, the automation paradigm taxonomy, and the difference
+between an AI agent and a chatbot, script, or pipeline.
 
+Complete the 12-question Diagnostic Knowledge Survey in the LMS before opening any
+readings. This is ungraded and takes approximately 10 minutes. The survey covers: prior
+experience with automation tools, your current working definition of 'AI agent,' comfort
+level with Python, and one open- ended prompt - 'Name one repetitive task at work or
+school that you wish you could hand off.' Do not look up answers before completing it. The
+survey's purpose is to capture your current mental models before instruction begins, which
+is the baseline the course uses to measure growth.
+
+Your responses are visible to the instructor before Module 2 begins. Immediately after
+submission, you receive anonymized cohort summary feedback comparing your prior
+experience profile to the rest of the class. This comparison is genuinely informative:
+learners consistently misjudge their relative experience level before seeing peer data. Read
+the feedback carefully - it calibrates your expectations for how much technical detail will be
+assumed versus explicitly taught.
+
+The open-ended prompt ('Name one repetitive task you wish you could hand off') seeds the
+most important deliverable in the course: the Workflow Audit Project . Write something
+real. The quality of your Workflow Audit Project submission depends entirely on choosing
+genuine workflows from your practice, not generic examples. The survey is your first
+opportunity to start identifying those workflows.
 
 ## HANDS-ON PROJECT
 
