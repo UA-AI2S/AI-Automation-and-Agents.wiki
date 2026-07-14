@@ -23,9 +23,6 @@ The module's anchor activity is the Workflow Audit: a structured analysis of thr
 work or studies. You will return to this audit in every subsequent module, progressively automating, connecting,
 and refining the workflows you identify here. Begin it thoughtfully.
 
-
-***
-
 ## b. Topics Covered (~2 min)
 
 1. What is an AI agent? Precise definitions: perception, planning, action, and observation
@@ -43,8 +40,6 @@ mistakes
 10. Key vocabulary: agent, pipeline, trigger, tool call, MCP, RAG, sandbox, orchestration, and 15+ additional
 terms
 
-***
-
 ## c. Learning Objectives for Module 1
 
 1. Distinguish an AI agent from chatbots, APIs, scripts, and search engines.
@@ -56,8 +51,6 @@ dimensions.
 6. Evaluate three workflows using the two-dimensional assessment framework.
 7. Compare automation paradigms across six dimensions.
 8. Reflect on skill confidence with professional context connections.
-
-***
 
 ## HANDS-ON PROJECT
 
