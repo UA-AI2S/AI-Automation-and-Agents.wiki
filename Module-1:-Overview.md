@@ -47,29 +47,15 @@ terms
 
 ## Learning Objectives for Module 1
 
-These objectives establish the conceptual vocabulary and representational schemas for the entire
-course. They address the foundational definitions — what an AI agent is, how it reasons, and how
-automation paradigms differ — that all subsequent applied work presupposes. In the self-paced
-format, prior knowledge activation is accomplished through the diagnostic self-check embedded
-in the Reading unit, ensuring learners connect new vocabulary to existing professional experience
-before proceeding to lab activities.
-
-| Tier I — Units 1–2 (~2 Hours) |
-| :-- |
-| **LO 1.1:** Define an AI agent and accurately distinguish it from a chatbot, an API call, a rule-based automation script, and a search engine; diagram the four-stage agent loop (perceive → plan → act → observe) with correctly labeled components and brief explanations of each stage's function. |
-| **LO 1.2**: Describe the three major automation paradigms — no-code (Claude Cowork, n8n), low-code (LangChain, CrewAI), and code-first (Claude Code, custom Python agents) — naming at least two representative tools per paradigm and explaining the primary trade-offs between paradigms on the dimensions of accessibility, flexibility, cost, and data governance. |
-| **Tier II — Units 3–4  (~4.5 Hours)** |
-| **LO 1.3:**  Operate the Claude Desktop application (or n8n Community Edition on the free-tier path) to complete a basic agentic task — including locating the Chat and Cowork interfaces, granting folder access, submitting a structured task instruction, and reviewing the agent's output — producing a documented Lab Log with screenshots as evidence of each completed step. |
-| **LO 1.4:** Install Ollama on a local machine and run three structured LLM interactions — a direct factual question, a multi-step reasoning prompt, and a question where the model should acknowledge uncertainty — completing a Model Behavior Observation form for each interaction that records the prompt, the model's response, an accuracy judgment, and a comparison to what an agent with tool access would do differently. |
-| **LO 1.5:** Decompose three real workflows from personal professional or academic practice using the provided Workflow Mapping Template — specifying trigger, minimum four sequential steps, tools and resources at each step, conditional branches where applicable, and the final output — producing workflow maps legible enough for another person to execute without requesting clarification. |
-| **LO 1.6:** Evaluate each of the three mapped workflows using the two-dimensional automation assessment framework — scoring each on rule-based specification degree (1–5) and consequence severity of errors (1–5) — to produce a scored assessment matrix, rank the workflows by automation potential with a written justification (minimum 100 words per workflow), and identify one workflow that is a poor automation candidate with an explanation of why. |
-| **Tier III — Unit 5  (~1 Hour)** |
-| **LO 1.7:** Complete a comparative analysis diagram contrasting the no-code, low-code, and code-first automation paradigms across six dimensions (primary tools, target user profile, setup effort, flexibility, cost, and data governance) and apply the completed framework to a provided workflow scenario — selecting the most appropriate paradigm with a written trade-off justification (minimum 150 words) that cites at least two specific dimensions as evidence. |
-| **Tier IV — Unit 6  (~0.5 Hour)** |
-|  **LO 1.8:** Produce a two-part metacognitive Learning Journal entry — (a) identifying which of the five module-specific skills you feel most and least confident about, with specific evidence from module activities, and (b) connecting at least one module concept explicitly to a professional challenge in your own work context — and complete the Self-Assessment Checklist rating each skill as'achieved,' 'partially achieved,' or 'not yet achieved' with a brief evidence note. |
-
-
-
+1. Distinguish an AI agent from chatbots, APIs, scripts, and search engines.
+2. Classify automation paradigms (no-code, low-code, code-first) by trade-off
+dimensions.
+3. Operate Claude Desktop on a basic agentic task.
+4. Execute three structured LLM interactions with behavioral observation.
+5. Decompose three real workflows using the Workflow Mapping Template.
+6. Evaluate three workflows using the two-dimensional assessment framework.
+7. Compare automation paradigms across six dimensions.
+8. Reflect on skill confidence with professional context connections.
 
 ***
 
