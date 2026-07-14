@@ -90,30 +90,6 @@ real. The quality of your Workflow Audit Project submission depends entirely on 
 genuine workflows from your practice, not generic examples. The survey is your first
 opportunity to start identifying those workflows.
 
-## HANDS-ON PROJECT
-
-| **Your Workflow Audit** |
-| :-- |
-| Identify three repetitive tasks from your actual job or studies that currently take more than 30 minutes per week. For each task, complete the workflow mapping worksheet: document the trigger (what starts it), the steps involved, the tools or files touched, and the final output. |
-| Assess each task on two dimensions: (1) how rule-based it is — can each step be precisely specified? — and (2) how high-stakes a mistake would be — what is the cost of an error? Rank all three tasks by automation potential. |
-| Write a 200-word reflection on which automation paradigm (no-code, low-code, or code-first) you believe is most appropriate for your top-ranked task, and why. You will return to this audit in every subsequent module. |
-
-***
-
-### Curated Resources
-
-* [5-Day AI Agents Intensive Course](https://www.kaggle.com/learn-guide/5-day-agents). Google.
-* [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents). Anthropic.
-* [Building Effective Agents Cookbook - Jupyter Notebooks examples](https://github.com/anthropics/claude-cookbooks/tree/main/patterns/agents). Anthropic. 
-* [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview). Anthropic.
-* [Hugging Face: Models, Spaces & Datasets](https://huggingface.co/)
-* [Introduction to Agents](https://www.kaggle.com/whitepaper-introduction-to-agents). Google.
-* [LangChain: Introduction to Agents](https://docs.langchain.com/oss/javascript/langchain/agents)
-* [n8n Official Documentation](https://docs.n8n.io/)
-* [Ollama LLM Models](https://ollama.com/)
-* [What is the Model Context Protocol (MCP)?](https://modelcontextprotocol.io/docs/getting-started/intro). Anthropic.
-* [YouTube: Guide to Agentic AI – Build a Python Coding Agent with Gemini](https://youtu.be/YtHdaXuOAks?si=056lozHd73-2RbIS). freeCodeCamp.
-
 ***
 
 Created: 04/20/2026 (C. Lizarraga) <br>
