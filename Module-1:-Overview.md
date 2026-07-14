@@ -26,7 +26,7 @@ and refining the workflows you identify here. Begin it thoughtfully.
 
 ***
 
-### Topics Covered
+### Topics Covered (~2 min)
 
 1. What is an AI agent? Precise definitions: perception, planning, action, and observation
 2. The agent loop: perceive → plan → act → observe — illustrated with real examples
