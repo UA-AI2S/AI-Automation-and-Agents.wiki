@@ -5,7 +5,7 @@
 
 ***
 
-## Introduction
+## Introduction (~3 min)
 
 Every powerful automation begins not with a tool, but with a question: what is actually happening in this workflow,
 and where is the human effort most replaceable? Module 1 is intentionally tool-light. Before you touch Claude
