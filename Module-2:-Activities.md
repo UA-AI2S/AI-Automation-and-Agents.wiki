@@ -75,10 +75,13 @@ planning](https://arxiv.org/pdf/2310.04406). arXiv:2310.04406.
    * Read: Abstract + Section 2 (Language Agent Tree Search).
    * Extract: What does LATS unify that prior approaches handle separately? What search strategy does LATS employ and what does that cost at inference time?
 
-**Reading 5 — LangChain AgentExecutor [~10 min]**
-* LangChain Documentation: [`AgentExecutor` Conceptual Guide and Tool Creation
-Reference](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor).
-   * Read the entire AgentExecutor Conceptual Guide section. Pay particular attention to: the role of the tool registry, how tool descriptions are used for tool selection, and how the output parser converts LLM text to structured tool calls.
+**Reading 5 — LangChain `create_agent` [~10 min]**
+* LangChain Documentation: create_agent API Reference and Tool Creation Reference.
+https://reference.langchain.com/python/langchain/agents/factory/create_agent.
+    * Read the entire create_agent API Reference section. Pay particular attention to:
+    the model, tools, system_prompt, and middleware parameters; how tool
+    descriptions drive tool selection; and how the agent manages the Thought-Act-
+    Observe loop internally without requiring explicit graph configuration.
 
 **Reading 6 — Agent Architecture Taxonomy [~5 min]**
 * Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The
