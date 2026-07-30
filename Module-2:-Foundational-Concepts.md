@@ -6,52 +6,61 @@
 
 ## Executive Summary
 
-Advances from the 'what is an agent' question settled in Module 1 to the more technically demanding question: how do modern LLM-based agents
-actually reason and act? The answer - far from obvious - requires understanding four distinct architectural paradigms for agent cognition, a principled discipline for integrating
+Module 2 of AI Automation and Agents advances from the 'what is an agent' question settled
+in Module 1 to the more technically demanding question: how do modern LLM-based agents
+actually reason and act? The answer — far from obvious — requires understanding four
+distinct architectural paradigms for agent cognition, a principled discipline for integrating
 external tools into agent pipelines, and the analytical skills to read, critique, and improve the
 reasoning traces that agents produce. The central skill being developed here is architectural
 judgment: not just building agents that work, but choosing the right cognitive architecture for
 a given problem type, tool environment, and production context.
+
 Three critical takeaways define the module's contribution to your professional
 development:
-- Reasoning architectures are design choices, not fixed properties of LLMs. Chain-of-
+* Reasoning architectures are design choices, not fixed properties of LLMs. Chain-of-
 Thought, ReAct, Tree of Thoughts, and LATS are four distinct strategies for organizing
 how an agent reasons and acts. Each has quantified trade-offs in computational cost,
 accuracy, latency, and interpretability. Professional practitioners do not use the most
-powerful architecture by default - they match architecture to problem topology, risk
+powerful architecture by default — they match architecture to problem topology, risk
 profile, and production constraint.
-    - Tool integration is a design discipline with its own failure modes. Providing an agent with tools does not guarantee that it uses them correctly. Tool descriptions are specifications that must be authored with the same rigor as API contracts. Poorly specified tools produce hallucinated tool calls, incorrect argument structures, and silent failures that are extremely difficult to debug in production. Module 2 gives you the vocabulary and the practice to design tools that agents can use reliably.
-- Reasoning trace interpretation is the diagnostic skill that separates effective AI
-practitioners from effective AI users. In production systems, when an agent fails - and
-they do fail - the reasoning trace is the primary diagnostic artifact. The ability to read a
+* Tool integration is a design discipline with its own failure modes. Providing an agent with
+tools does not guarantee that it uses them correctly. Tool descriptions are specifications
+that must be authored with the same rigor as API contracts. Poorly specified tools
+produce hallucinated tool calls, incorrect argument structures, and silent failures that are
+extremely difficult to debug in production. Module 2 gives you the vocabulary and the
+practice to design tools that agents can use reliably.
+* Reasoning trace interpretation is the diagnostic skill that separates effective AI
+practitioners from effective AI users. In production systems, when an agent fails — and
+they do fail — the reasoning trace is the primary diagnostic artifact. The ability to read a
 thought-action-observation cycle, identify where reasoning went wrong, and prescribe a
-AI Automation and Agents - Module 2: Agent Reasoning Architectures and Tool Integration - Student Briefing
 specific architectural or prompt fix is a high-value professional competency that most
 courses on AI skip entirely. Module 2 teaches it explicitly.
 
 By the end of this module, you will have implemented a multi-tool ReAct agent in LangChain,
 traced its reasoning cycle step-by-step, designed tool descriptions that produce reliable
 behavior, engineered prompts that control agent behavioral boundaries, and produced an
-Architectural Specification Brief that documents justified design choices for a realistic problem - the foundational artifact that Modules 3–5 will extend.
+Architectural Specification Brief that documents justified design choices for a realistic problem
+— the foundational artifact that Modules 3–5 will extend.
+
 
 ***
 
 ## The Conceptual Landscape
 
-The Module 2 source readings collectively introduce five interconnected frameworks that
-form the technical and analytical vocabulary of contemporary LLM-based agent design.
+The Module 2 source readings collectively establish five interconnected frameworks that
+constitute the technical and analytical vocabulary of contemporary LLM-based agent design.
 These frameworks address how agents reason (Chain-of-Thought, ReAct, Tree of Thoughts,
-LATS), how they act through tools (AgentExecutor architecture), how their reasoning can be
-interpreted and critiqued (trace analysis), how their behavior can be shaped through language
-(prompt engineering), and how competing architectural choices are evaluated for production
-deployment (trade-off assessment). Each framework is introduced below at the level of analytical
-depth required for this module’s assessments.
+LATS), how they act through tools (create_react_agent / LangGraph architecture), how their
+reasoning can be interpreted and critiqued (trace analysis), how their behavior can be controlled
+through language (prompt engineering), and how competing architectural choices are evaluated
+for production deployment (trade-off assessment). Each framework is introduced below with the
+analytical depth required for the assessments in this module.
 
 ### Theme 1: The Four Reasoning Paradigms - From Chain-of-Thought to LATS
 
 The four reasoning paradigms in Module 2 represent a developmental arc in the field: each
-addresses specific limitations exposed by its predecessor. Understanding this arc - not merely
-the techniques themselves - is the key to knowing when each paradigm is appropriate. The
+addresses specific limitations exposed by its predecessor. Understanding this arc — not merely
+the techniques themselves — is the key to knowing when each paradigm is appropriate. The
 progression from CoT to LATS is a progression from linear to branching, from reactive to
 deliberate, and from low-cost to high-cost reasoning.
 
@@ -110,6 +119,7 @@ learning-inspired self-reflection mechanism. In LATS, each node in the search tr
 just a thought but a complete action-observation pair - the agent acts in the world at each search
 node and uses the observation to evaluate node quality. This enables the system to ground its
 deliberate search in real-world feedback rather than purely internal model judgment.
+
 The cost of LATS is commensurate with its power: it requires many more LLM calls per task, more
 complex state management, and more sophisticated evaluation logic. LATS is the current state
 of the art for tasks that require both deliberate planning over a large state space AND real-world
@@ -132,57 +142,70 @@ architectural selection in professional practice:
 
 ***
 
-### Theme 2: Tool Integration Architecture - `AgentExecutor` and the LangChain Toolkit
+### Theme 2: Tool Integration Architecture — LangChain `create_agent` and the Tool Ecosystem
 
 Tool use is what separates an AI agent from an LLM. An LLM without tools operates on the
-knowledge encoded in its parameters during training - frozen at its training cutoff, unable to
+knowledge encoded in its parameters during training — frozen at its training cutoff, unable to
 access external systems, and capable only of text generation. An agent with tools can retrieve
 live information, execute code, write to databases, send communications, and interact with APIs.
+
 However, tool integration introduces a new class of failure modes that are distinct from LLM
 reasoning failures and require different diagnostic approaches.
 
-**The `AgentExecutor` Architecture (LangChain)**
 
-LangChain's `AgentExecutor` is the production-grade implementation of the ReAct loop for multi-tool agents. It manages the interface between the LLM's reasoning and the external tool ecosystem through five structural components:
+**The `create_agent` Architecture (LangChain)** <br>
+LangChain's `create_agent` (langchain.agents.factory) is the current high-level production
+implementation of the ReAct loop. It provides a clean interface with model, tool list, system
+prompt, and optional middleware as direct parameters — managing the full Thought-Act-Observe
+loop internally. The minimal usage pattern is: 
+```
+from langchain.agents import create_agent; 
+from langchain.chat_models import init_chat_model; 
+model = init_chat_model('gpt-4o-mini'); 
+agent = create_agent(model, tools=[search, calculator], system_prompt='You are a helpful assistant.');
+result = agent.invoke({'messages': [{'role': 'user', 'content': query}]})
+```
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AgentExecutor-Architecture.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/LangChain-create-agent.png" width=800>
 
-**Tool Description Design - The Specification Discipline**
-
+**Tool Description Design — The Specification Discipline** <br>
 Tool descriptions are the contract between the agent and the tool ecosystem. An effective tool
 description answers five questions precisely:
-* **What does this tool do?** State the tool's function in one sentence using active verbs and
+
+**What does this tool do?** State the tool's function in one sentence using active verbs and
 concrete output types. Example: 'Searches the web and returns the top-5 result snippets for a
-given query string.'
-* **When should the agent use it?** Specify the conditions under which this tool is appropriate, and
+given query string.
+
+**When should the agent use it?** Specify the conditions under which this tool is appropriate, and
 explicitly note conditions where it is NOT appropriate. This prevents incorrect tool selection.
-* **What arguments does it require?** List every argument with its type, format, and any
+
+**What arguments does it require?** List every argument with its type, format, and any
 constraints. Ambiguous argument specifications produce hallucinated values, especially for
 structured data types.
-* **What does the output look like?** Describe the output format so the agent can parse it
+
+**What does the output look like?** Describe the output format so the agent can parse it
 correctly. If the tool returns JSON, describe the schema. If it returns plain text, describe its
 structure.
-* **What errors can it produce?** List the error states the tool may return and what the agent
+
+**What errors can it produce?** List the error states the tool may return and what the agent
 should do on each error. Undocumented errors produce agents that silently misinterpret failure
 states as data.
 
 >[!NOTE]
-> **THE HETEROGENEOUS TOOL ECOSYSTEM** <br>
+> THE HETEROGENEOUS TOOL ECOSYSTEM
 > Production agents rarely use a single tool type. A realistic tool set might include: a web search
 > tool (retrieves live information), a Python REPL (executes code and returns output), a
 > database tool (reads/writes structured data), a file tool (reads/writes documents), an email tool
 > (sends communications), and a calendar tool (reads/modifies schedule data). Each tool type
 > has distinct description requirements, argument schemas, error modes, and risk profiles. The
-> skill of designing a cohesive, well-described heterogeneous tool set - where the agent
-> reliably selects the right tool for each subtask - is the practical competency developed in
-> Module 2's Guided Labs.
-
+> skill of designing a cohesive, well-described heterogeneous tool set — where the agent
+> reliably selects the right tool for each subtask — is the practical competency developed in
+> Module 2's Guided Labs
 
 **References**
-
-* LangChain Documentation - [`AgentExecutor` Conceptual Guide](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor). 
-* LangChain Documentation - [Tool Creation Reference](https://docs.langchain.com/oss/python/langchain/tools).
-* Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., ... & Amodei, D. (2020). [Language models are few-shot learners](https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf). Advances in neural information processing systems, 33, 1877-1901
+* LangChain Documentation — [`create_agent`](https://reference.langchain.com/python/langchain/agents/factory/create_agent) API Reference 
+* LangChain Documentation — [Tool Creation](https://reference.langchain.com/python/langchain/tools) Reference
+* Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., ... & Amodei, D. (2020). [Language models are few-shot learners (GPT-3)](https://ysu1989.github.io/courses/au20/cse5539/GPT-3.pdf).  arXiv preprint arXiv:2005.14165, 75.
 
 ***
 
@@ -244,7 +267,7 @@ independently configurable and independently contributes to agent reliability.
 
 * Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., ... & Amodei, D. (2020). [Language models are few-shot learners](https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf). Advances in neural information processing systems, 33, 1877-1901
 * Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., ... & Zhou, D. (2022). [Chain-of-thought prompting elicits reasoning in large language models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). Advances in neural information processing systems, 35, 24824-24837.
-* LangChain [`AgentExecutor`](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor) system prompt design.
+* LangChain [`create_agent`](https://reference.langchain.com/python/langchain/agents/factory/create_agent) system prompt design.
 
 ***
 
@@ -270,7 +293,6 @@ scrutiny that a ReAct agent would not, precisely because the branching trace is 
 ****
 
 Created: 05/10/2026 (C. Lizárraga) <br>
-Updated: 05/13/2026 (C. Lizárraga)
-
+Updated: 07/30/2026 (C. Lizárraga)
 
 
